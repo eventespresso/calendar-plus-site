@@ -163,6 +163,10 @@ header {
         }
 
         .gradient-title {
+            /* Lighter start than --primary-color: 4.22:1 on the page background (was 1.59:1) */
+            background: linear-gradient(to right, hsl(242 80% 70%), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
             font-size: 3.75rem;
             margin-block-end: 1rem;
             margin-block-start: 0;
