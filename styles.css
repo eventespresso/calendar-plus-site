@@ -173,8 +173,32 @@ header {
             text-align: center;
         }
 
+        .eyebrow {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            margin-block: 1rem 0.25rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
         .description {
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .audience {
+            color: hsl(253 12% 75%);
+            font-size: 1rem;
+            margin-block: 0 1.5rem;
+            text-align: center;
+        }
+
+        .download-note {
+            color: hsl(253 12% 75%);
+            font-size: 0.9rem;
+            margin-block-start: 0;
             text-align: center;
         }
 
