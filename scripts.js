@@ -85,3 +85,17 @@ document.addEventListener('DOMContentLoaded', function() {
 		}
 	});
 })();
+
+// Copy buttons (the shortcode in the install steps)
+document.addEventListener('click', function (event) {
+	const button = event.target.closest('.copy-button');
+	if (!button) return;
+	const target = document.getElementById(button.dataset.copyTarget);
+	const status = button.parentElement.querySelector('.copy-status');
+	if (!target || !navigator.clipboard) return;
+	navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+		if (status) status.textContent = 'Copied';
+		if (typeof window.gtag === 'function') window.gtag('event', 'shortcode_copy');
+		setTimeout(function () { if (status) status.textContent = ''; }, 2500);
+	});
+});
