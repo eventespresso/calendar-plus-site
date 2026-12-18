@@ -286,6 +286,19 @@ a {
 }
 
 
+.about {
+    max-width: 900px;
+    padding-inline: 1rem;
+
+    a {
+        color: var(--secondary-color);
+    }
+
+    code {
+        white-space: nowrap;
+    }
+}
+
 .features-panel {
     background-color: hsl(206, 61%, 90%);
 
