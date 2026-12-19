@@ -1,29 +1,47 @@
 document.addEventListener('DOMContentLoaded', function() {
 	const popoverContainer = document.querySelector('.popover__container');
 	const popoverImages = document.querySelectorAll('.popover__image');
+	const closeButton = popoverContainer.querySelector('.close-popover');
+	let opener = null;
+
+	function openPopover(thumbnail) {
+		const index = Array.from(document.querySelectorAll('.thumbnail')).indexOf(thumbnail);
+		const popoverImage = popoverImages[index];
+		if (!popoverImage) return;
+		opener = thumbnail;
+		popoverImages.forEach(image => image.classList.remove('open'));
+		popoverContainer.classList.add('open');
+		popoverImage.classList.add('open');
+		closeButton.focus();
+	}
+
+	function closePopover() {
+		if (!popoverContainer.classList.contains('open')) return;
+		popoverContainer.classList.remove('open');
+		popoverImages.forEach(image => image.classList.remove('open'));
+		if (opener) opener.focus();
+		opener = null;
+	}
 
 	document.body.addEventListener('click', (event) => {
 		if (event.target.classList.contains('thumbnail')) {
-			const index = Array.from(document.querySelectorAll('.thumbnail')).indexOf(event.target);
-			const popoverImage = popoverImages[index];
-			popoverContainer.classList.add('open');
-			popoverImage.classList.add('open');
-		} else if (event.target.classList.contains('close-popover')) {
-			popoverContainer.classList.remove('open');
-			popoverImages.forEach(image => image.classList.remove('open'));
+			openPopover(event.target);
+		} else if (event.target.closest('.close-popover') || event.target === popoverContainer) {
+			closePopover();
 		}
 	});
 
 	document.body.addEventListener('keydown', (event) => {
-		if (event.code === 'Space' && document.activeElement.classList.contains('thumbnail')) {
+		const el = document.activeElement;
+		if ((event.code === 'Space' || event.key === 'Enter') && el && el.classList.contains('thumbnail')) {
 			event.preventDefault();
-			const index = Array.from(document.querySelectorAll('.thumbnail')).indexOf(document.activeElement);
-			const popoverImage = popoverImages[index];
-			popoverContainer.classList.add('open');
-			popoverImage.classList.add('open');
+			openPopover(el);
 		} else if (event.code === 'Escape') {
-			popoverContainer.classList.remove('open');
-			popoverImages.forEach(image => image.classList.remove('open'));
+			closePopover();
+		} else if (event.key === 'Tab' && popoverContainer.classList.contains('open')) {
+			// The close button is the only control in the dialog: keep focus on it.
+			event.preventDefault();
+			closeButton.focus();
 		}
 	});
 });
@@ -80,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	document.addEventListener('keydown', function (event) {
 		const el = document.activeElement;
-		if (event.code === 'Space' && el && el.classList.contains('thumbnail')) {
+		if ((event.code === 'Space' || event.key === 'Enter') && el && el.classList.contains('thumbnail')) {
 			screenshotOpened(el);
 		}
 	});
