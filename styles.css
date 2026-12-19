@@ -286,6 +286,19 @@ a {
 }
 
 
+.addons {
+    margin-top: 2rem;
+
+    .addon-list {
+        padding-inline-start: 1.25rem;
+        line-height: 1.6;
+    }
+
+    .addon-list li {
+        margin-bottom: 0.5rem;
+    }
+}
+
 .about {
     max-width: 900px;
     padding-inline: 1rem;
