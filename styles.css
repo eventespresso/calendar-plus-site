@@ -107,7 +107,10 @@ header {
         margin-inline: auto;
         max-width: 1300px;
 
-        h2 {
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1.25;
             margin: 0 !important;
 
             a {
@@ -416,7 +419,9 @@ a {
 footer {
     text-align: center;
 
-    h3 {
+    .credit {
+        font-size: 1.17em;
+        font-weight: bold;
         margin-block-start: 3rem;
     }
 }
@@ -503,7 +508,7 @@ footer {
     }
     header {
         & nav {
-            h2 {
+            .site-title {
                 display: none;
             }
         }
