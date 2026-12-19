@@ -374,6 +374,15 @@ a {
 .features-panel {
     background-color: hsl(206, 61%, 90%);
 
+    .feature-groups {
+        line-height: 1.6;
+        padding-inline-start: 1.25rem;
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+    }
+
     a {
         color: var(--primary-color-hover);
     }
