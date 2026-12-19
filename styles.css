@@ -391,6 +391,16 @@ a {
 
 .screenshots-panel {
     background-color: hsl(43, 91%, 82.5%);
+
+    .settings-screens {
+        margin-top: 1.5rem;
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+    }
     scrollbar-color: hsl(0, 0%, 0%, 20%) hsl(0, 0%, 0%, 10%);
 }
 
