@@ -419,6 +419,17 @@ a {
 footer {
     text-align: center;
 
+    .recap {
+        font-size: 1.25rem;
+        font-weight: bold;
+        margin-block: 3rem 1rem;
+    }
+
+    .event-smart {
+        color: hsl(253 12% 75%);
+        margin-block: 1rem 0;
+    }
+
     .credit {
         font-size: 1.17em;
         font-weight: bold;
